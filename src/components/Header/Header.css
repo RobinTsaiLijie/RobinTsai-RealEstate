@@ -133,12 +133,12 @@ nav {
     }
 
     .nav-menu {
-        gap: 2rem;
-        flex-wrap: nowrap;
+        gap: clamp(0.25rem, 0.8vw, 1rem);
+        flex-wrap: wrap;
     }
 
     .nav-menu a {
-        padding: 8px 16px;
+        padding: 8px 10px;
         font-size: 1rem;
     }
 }

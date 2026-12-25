@@ -7,6 +7,7 @@ import About from './components/About/About';
 import Services from './components/Services/Services';
 import Projects from './components/Projects/Projects';
 import Appraisal from './components/Appraisal/Appraisal';
+import Bingo from './components/Bingo/Bingo';
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
 import { HashRouter as Router } from 'react-router-dom';
 
@@ -29,6 +30,7 @@ function App() {
             <Services />
             <Projects />
             <Appraisal />
+            <Bingo />
           </div>
         </div>
       </main>

@@ -1,0 +1,43 @@
+.bingo-section { padding: 3rem 1rem 5rem; justify-content: flex-start; color: #241b17; }
+.bingo-heading { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .85rem; margin-bottom: 1.5rem; }
+.bingo-section .bingo-heading h2 { margin: 0; color: #241b17; }
+.bingo-status { display: inline-flex; gap: .35rem; align-items: center; padding: .25rem .7rem; border-radius: 999px; font-size: .85rem; background: #fff5; border: 1px solid #80584155; }
+.bingo-status span { width: .55rem; height: .55rem; border-radius: 50%; background: #9b6b32; }
+.bingo-status.is-live { color: #135e36; background: #e4f5e9; border-color: #95c4a3; }
+.bingo-status.is-live span { background: #16834b; }
+.bingo-panel { width: 100%; max-width: 850px; text-align: left; background: #fffbf8; border: 1px solid white; box-shadow: 0 18px 50px #74462625; border-radius: 20px; padding: clamp(.9rem, 3vw, 2rem); }
+.bingo-summary { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.bingo-summary > div { border: 1px solid #e7d2c3; border-radius: 12px; padding: clamp(.7rem, 2vw, 1.2rem); display: flex; flex-direction: column; justify-content: center; background: #f7eee8; }
+.bingo-summary span { font-size: .9rem; color: #6f4937; font-weight: 600; }
+.bingo-summary strong { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.3; color: #241b17; font-variant-numeric: tabular-nums; }
+.bingo-latest strong { color: #167044; }
+.bingo-progress small { font-size: 1.05rem; color: #765d50; }
+.bingo-progress progress { width: 100%; height: .55rem; margin-top: .3rem; accent-color: #16834b; }
+.bingo-master { margin: 1.25rem 0; padding-bottom: 1.25rem; border-bottom: 1px solid #e7d2c3; }
+.bingo-master-heading, .bingo-history-heading { display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.bingo-panel h3 { margin: 0; font-size: 1.15rem; color: #241b17; }
+.bingo-form { display: flex; flex-direction: column; gap: .45rem; }
+.bingo-form label { font-size: .9rem; font-weight: 600; color: #5d4639; }
+.bingo-form-row { display: flex; gap: .55rem; align-items: stretch; }
+.bingo-form input { flex: 1; min-width: 0; width: 100%; padding: .65rem .8rem; background: white; font: inherit; font-size: 16px; color: #241b17; border: 1px solid #c9b0a0; border-radius: 8px; }
+.bingo-form-row button, .bingo-login-button { background: #3e2922; color: white; border: 0; border-radius: 8px; padding: .65rem 1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.bingo-text-button { background: none; border: 0; text-decoration: underline; color: #6f4937; cursor: pointer; padding: .3rem; font: inherit; }
+.bingo-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.bingo-panel button:focus-visible, .bingo-panel input:focus-visible { outline: 3px solid #a46a45; outline-offset: 2px; }
+.bingo-section .bingo-hint, .bingo-section .bingo-error, .bingo-section .bingo-message { max-width: none; font-size: .86rem; line-height: 1.5; margin: .4rem 0 0; }
+.bingo-section .bingo-error { color: #a12626; }
+.bingo-section .bingo-message { color: #17633c; }
+.bingo-history-heading { margin-bottom: .85rem; }
+.bingo-legend { display: flex; gap: .85rem; flex-wrap: wrap; color: #5d4639; font-size: .8rem; }
+.bingo-legend span { display: flex; align-items: center; gap: .3rem; }
+.bingo-key { display: inline-block; width: .85rem; height: .85rem; border: 1px solid #cdb5a4; border-radius: 3px; background: white; }
+.bingo-key.drawn { background: #248b4b; border-color: #248b4b; }
+.bingo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin-top: .6rem; }
+.bingo-cell { display: flex; align-items: center; justify-content: center; min-height: 42px; padding: .45rem 0; border: 1px solid #d6c7bc; border-radius: 7px; background: #fff; color: black; font: inherit; font-size: 1.08rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bingo-cell.is-drawn { background: #248b4b; color: white; border-color: #248b4b; }
+button.bingo-cell.is-drawn { cursor: pointer; }
+button.bingo-cell.is-drawn:hover:not(:disabled) { background: #146733; }
+@media (min-width: 600px) {
+  .bingo-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .55rem; }
+  .bingo-cell { min-height: 48px; }
+}

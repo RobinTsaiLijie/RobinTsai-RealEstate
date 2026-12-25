@@ -1,0 +1,15 @@
+name = "robin-bingo"
+main = "worker.mjs"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[vars]
+BINGO_ALLOWED_ORIGINS = "https://robinrealestate.me,https://www.robinrealestate.me,http://localhost:3000,http://127.0.0.1:3000"
+
+[[durable_objects.bindings]]
+name = "BINGO_ROOM"
+class_name = "BingoRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BingoRoom"]

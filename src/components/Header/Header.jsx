@@ -6,8 +6,8 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'services', 'projects', 'appraisal'];
-      const headerHeight = 80;
+      const sections = ['home', 'about', 'services', 'projects', 'appraisal', 'bingo'];
+      const headerHeight = document.querySelector('header')?.offsetHeight || 80;
       
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -30,7 +30,7 @@ const Header = () => {
     const section = document.getElementById(sectionId);
     if (section) {
       const headerHeight = document.querySelector('header').offsetHeight;
-      const targetPosition = section.offsetTop - headerHeight;
+      const targetPosition = section.getBoundingClientRect().top + window.scrollY - headerHeight;
       window.scrollTo({
         top: targetPosition,
         behavior: 'smooth'
@@ -93,6 +93,15 @@ const Header = () => {
                 onClick={(e) => handleNavClick(e, 'appraisal')}
               >
                 Appraisal
+              </a>
+            </li>
+            <li>
+              <a
+                href="#bingo"
+                className={activeSection === 'bingo' ? 'active' : ''}
+                onClick={(e) => handleNavClick(e, 'bingo')}
+              >
+                Bingo
               </a>
             </li>
           </ul>
