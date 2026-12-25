@@ -230,43 +230,19 @@ const LoadingAnimation = ({ onLoadingComplete }) => {
             </div>
 
             {/* Content */}
-            <main
-                ref={contentRef}
-                className="mid-autumn-content"
-            >
-
-                <p className="festival-eyebrow">
-                    Happy Mid-Autumn Festival
-                </p>
-
-                <h1 className="festival-title">
-                    中 秋 节 快 乐
-                </h1>
-
-                <div className="agent-block">
-
-                    <h2 className="agent-name">
-                        Robin Tsai
-                    </h2>
-
-                    <p className="agent-slogan">
-                        Diagnosing your property goals,
-                        <br />
-                        prescribing the right solutions.
-                    </p>
-
-                </div>
-
-                <div
-                    className="loading-indicator"
-                    aria-hidden="true"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-
-            </main>
+<main
+    ref={contentRef}
+    className="mid-autumn-content"
+>
+    <div
+        className="loading-indicator"
+        aria-hidden="true"
+    >
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</main>
 
         </div>
     );

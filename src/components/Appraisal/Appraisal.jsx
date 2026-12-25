@@ -9,7 +9,8 @@ const Appraisal = () => {
     'Whatsapp5.jpg',
     'selfie4.jpg',
     'selfie5.jpg',
-    'selfie6.jpg'
+    'selfie6.jpg',
+    'selfie7.jpg'
   ];
 
   const whatsappImages = [

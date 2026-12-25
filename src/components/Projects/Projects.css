@@ -1,658 +1,174 @@
-/* =====================================================
-   FINANCIAL CALCULATOR
-===================================================== */
-
-.projects-section{
-
-    width:100%;
-    min-height:100vh;
-
-    padding:90px 20px;
-
-    background:#EBDED4;
-
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-
-    overflow:hidden;
+/* Financial calculation — matches the existing warm neutral site palette. */
+.projects-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 90px 20px;
+  background: #ebded4;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  color: #3d2e2a;
 }
-
-.financial-page{
-
-    width:100%;
-    max-width:1200px;
-
-    margin:auto;
+.financial-page { width: 100%; max-width: 1200px; margin: 0 auto; }
+.financial-header { text-align: center; margin: 0 auto 30px; }
+.projects-section .financial-header h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  color: #3d2e2a; line-height: 1.13; margin: 0 0 12px; font-weight: 700;
 }
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-.financial-header{
-
-    text-align:center;
-
-    margin-bottom:45px;
+.projects-section .financial-header p {
+  color: #705e53; max-width: 680px; margin: 0 auto;
+  font-size: 1rem; line-height: 1.6;
 }
-
-.financial-kicker{
-
-    color:#8D6E63;
-
-    text-transform:uppercase;
-
-    font-size:.82rem;
-
-    letter-spacing:.22em;
-
-    font-weight:700;
-
-    margin-bottom:12px;
+.calc-picker {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 18px; text-align: left; margin: 0 0 22px; padding: 18px 24px;
+  background: #fbf8f5; border: 1px solid #ddc8ba; border-radius: 16px;
 }
-
-.financial-header h2{
-
-    margin:0;
-
-    font-size:clamp(2.4rem,5vw,4rem);
-
-    color:#3D2E2A;
-
-    font-weight:700;
+.calc-picker label { font-weight: 700; color: #3d2e2a; font-size: 1.05rem; }
+.calc-picker select, .calc-field select {
+  width: 100%; min-width: 0; max-width: 100%; height: 50px;
+  border: 1px solid #d7c7bd; border-radius: 10px;
+  padding: 0 12px; background: #fff; color: #3d2e2a; font: inherit; font-size: 16px;
 }
-
-.financial-header p{
-
-    max-width:650px;
-
-    margin:18px auto 0;
-
-    color:#6E625B;
-
-    line-height:1.7;
+.calc-picker select { width: min(100%, 400px); font-weight: 650; }
+.calc-layout {
+  display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
+  align-items: start; gap: 22px; text-align: left;
 }
-
-/* =====================================================
-   GRID
-===================================================== */
-
-.financial-layout{
-
-    display:grid;
-
-    grid-template-columns:1fr 420px;
-
-    gap:30px;
-
-    align-items:flex-start;
+.financial-form.calc-form, .financial-summary.calc-summary, .calc-timeline, .calc-empty {
+  min-width: 0; background: #fff; border-radius: 20px;
+  border: 1px solid #eee5df; box-shadow: 0 12px 36px rgba(74, 48, 32, .08);
 }
-
-/* =====================================================
-   CARD
-===================================================== */
-
-.financial-form,
-.financial-summary{
-
-    background:white;
-
-    border-radius:24px;
-
-    padding:35px;
-
-    box-shadow:
-
-        0 18px 45px rgba(0,0,0,.08);
-
+.calc-form, .calc-summary { padding: clamp(18px, 2.6vw, 32px); }
+.calc-summary h3, .calc-group-heading h3, .calc-timeline h3, .calc-empty h3 {
+  font-size: clamp(1.25rem, 2vw, 1.65rem); color: #3d2e2a; line-height: 1.25; margin: 0;
 }
-
-/* =====================================================
-   SECTION TITLE
-===================================================== */
-
-.form-section-heading{
-
-    display:flex;
-
-    align-items:flex-start;
-
-    gap:15px;
-
-    margin-bottom:28px;
+.calc-summary h3 { margin: 0 0 13px; }
+.calc-group-heading { margin-bottom: 18px; }
+.projects-section .calc-group-heading p { color: #75665c; font-size: .87rem; margin: 6px 0 0; line-height: 1.55; max-width: none; }
+.calc-section-divider { height: 1px; background: #eee2da; margin: 25px 0; }
+.calc-field { min-width: 0; margin-bottom: 16px; }
+.calc-field label { display: block; margin-bottom: 6px; color: #52433b; font-size: .91rem; font-weight: 600; }
+.calc-input {
+  display: flex; min-width: 0; align-items: stretch; border: 1px solid #d7c7bd; border-radius: 10px; overflow: hidden;
+  background: #fff;
 }
-
-.form-section-heading.cpf-heading{
-
-    margin-top:35px;
+.calc-unit {
+  display: flex; align-items: center; justify-content: center;
+  background: #f6f0ec; color: #765c4a; font-weight: 650; font-size: .87rem; padding: 0 10px; min-width: 42px;
 }
-
-.form-section-heading span{
-
-    width:42px;
-    height:42px;
-
-    border-radius:50%;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    background:#8D6E63;
-
-    color:white;
-
-    font-weight:bold;
+.calc-input input {
+  flex: 1; width: 0; min-width: 0; height: 48px; border: 0; padding: 0 10px;
+  color: #241b17; outline: none; font: inherit; font-size: 16px; background: transparent;
 }
-
-.form-section-heading h3{
-
-    margin:0;
-
-    color:#3D2E2A;
+.calc-input input::-webkit-outer-spin-button, .calc-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-input input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.calc-input:focus-within, .calc-field select:focus, .calc-picker select:focus {
+  outline: 2px solid #a67657; outline-offset: 1px; border-color: #a67657;
 }
-
-.form-section-heading p{
-
-    margin-top:5px;
-
-    color:#777;
+.calc-input.calc-invalid { border-color: #b22929; }
+.calc-field .calc-hint, .calc-field .calc-error {
+  display: block; font-size: .78rem; margin-top: 5px; color: #796c63; line-height: 1.4;
 }
-
-/* =====================================================
-   FORM
-===================================================== */
-
-.form-group{
-
-    margin-bottom:22px;
+.calc-field .calc-error { color: #a12626; }
+.calc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; }
+.calc-check {
+  display: flex; gap: 11px; align-items: flex-start;
+  padding: 13px; background: #f5eee8; border: 1px solid #e6d6c9; border-radius: 12px;
+  cursor: pointer; margin-bottom: 20px;
 }
-
-.form-group label{
-
-    display:block;
-
-    margin-bottom:8px;
-
-    font-weight:600;
-
-    color:#4D403A;
+.calc-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 20px; accent-color: #86604b; }
+.calc-check span { display: block; font-size: .94rem; line-height: 1.4; color: #3d2e2a; }
+.calc-check small { display: block; font-size: .81rem; color: #75665c; margin-top: 3px; }
+.calc-estimator { border: 1px solid #dfcec1; border-radius: 14px; padding: 16px; min-width: 0; }
+.calc-estimator legend { padding: 0 7px; font-weight: 700; color: #6f4c39; font-size: .92rem; }
+.calc-estimator h4 { font-size: .95rem; color: #3d2e2a; margin: 5px 0 10px; }
+.calc-estimator h4 small { color: #87776c; font-weight: 400; }
+.calc-estimator:disabled { background: #f5f3f1; opacity: .7; }
+.calc-estimator:disabled input { cursor: not-allowed; }
+.calc-hfe { margin-top: 18px; background: #fbf7f2; }
+.calc-loan-estimate, .calc-mini-totals { background: #faf5ef; border-radius: 11px; padding: 11px 13px; }
+.projects-section .calc-loan-estimate p { font-size: .83rem; color: #6f6259; line-height: 1.45; margin: 0; max-width: none; }
+.calc-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px; padding: 8px 0; font-size: .9rem; line-height: 1.35;
 }
-
-.form-group select{
-
-    width:100%;
-
-    height:55px;
-
-    border-radius:12px;
-
-    border:1px solid #D7CCC8;
-
-    padding:0 15px;
-
-    font-size:16px;
-
-    outline:none;
-
-    transition:.25s;
+.calc-row > span { flex: 1; min-width: 0; color: #6b5c52; }
+.calc-row strong { color: #3d2e2a; font-weight: 650; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc-row-total { border-top: 1px solid #e3d3c8; margin-top: 5px; padding-top: 12px; }
+.calc-row-total > span, .calc-row-total strong { font-weight: 750; color: #3d2e2a; }
+.calc-summary-caption { display: block; color: #7c6b60; font-size: .77rem; margin-top: -4px; }
+.calc-fees { background: #f8f2ed; border: 1px solid #ebddd3; border-radius: 13px; padding: 14px 15px; margin-top: 18px; }
+.calc-fees h4 { margin: 0 0 8px; font-size: 1rem; color: #3d2e2a; }
+.calc-result {
+  display: flex; flex-direction: column; gap: 5px; margin-top: 15px; padding: 17px 19px;
+  border-radius: 14px; color: #3d2e2a; background: linear-gradient(130deg,#dfbb83,#eed5a8);
 }
-
-.form-group select:focus{
-
-    border-color:#8D6E63;
+.calc-result > span { font-size: .87rem; font-weight: 700; }
+.calc-result > strong { font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.25; }
+.calc-result small { font-size: .8rem; line-height: 1.4; color: #694f37; }
+.calc-result-muted { background: #f3e9e0; border: 1px solid #e4cfc0; }
+.calc-result-negative { color: #fff; background: #b74c42; }
+.calc-result-negative small { color: #fff; }
+.calc-payment {
+  text-align: left; display: flex; flex-direction: column; gap: 5px; background: #f7f4ef;
+  padding: 14px; margin-top: 12px; border: 1px solid #e4dbd2; border-radius: 12px;
 }
-
-/* =====================================================
-   INPUT
-===================================================== */
-
-.currency-input{
-
-    display:flex;
-
-    align-items:center;
-
-    border:1px solid #D7CCC8;
-
-    border-radius:12px;
-
-    overflow:hidden;
-
-    transition:.25s;
+.calc-payment span { color: #68584e; font-size: .85rem; font-weight: 700; }
+.calc-payment strong { color: #3d2e2a; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.calc-payment small { color: #75665c; font-size: .85rem; }
+.projects-section .calc-caveat, .projects-section .calc-notice, .projects-section .calc-success, .projects-section .calc-alert {
+  margin: 12px 0 0; max-width: none; font-size: .78rem; line-height: 1.55; color: #6c5d53;
 }
-
-.currency-input:focus-within{
-
-    border-color:#8D6E63;
+.projects-section .calc-notice { background: #f6f0eb; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.projects-section .calc-alert { background: #fff1d4; padding: 10px; border: 1px solid #e7d0a0; border-radius: 8px; color: #784b12; }
+.projects-section .calc-success { color: #226a3c; background: #eaf5ec; padding: 9px; border-radius: 8px; }
+.calc-source, .calc-timeline-notes a { display: inline-block; margin-top: 8px; color: #73503c; font-size: .8rem; font-weight: 650; text-decoration: underline; }
+.calc-timeline { margin-top: 25px; padding: clamp(18px, 3vw, 30px); text-align: left; }
+.calc-timeline-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 24px; flex-wrap: wrap; }
+.calc-timeline-heading > span { color: #7c6b60; font-size: .78rem; }
+.calc-timeline-track {
+  list-style: none; display: grid; grid-template-columns: repeat(var(--stage-count), minmax(0, 1fr));
+  gap: 12px; margin: 0; padding: 0;
 }
-
-.currency-input span{
-
-    width:60px;
-
-    text-align:center;
-
-    background:#F8F5F2;
-
-    color:#6D4C41;
-
-    font-weight:bold;
-
-    height:55px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
+.calc-milestone { position: relative; min-width: 0; text-align: center; }
+.calc-marker { display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 12px; }
+.calc-marker::after {
+  content: ""; position: absolute; height: 2px; background: #b99170;
+  left: 50%; width: calc(100% + 12px); top: calc(50% - 1px); z-index: 0;
 }
-
-.currency-input input{
-
-    flex:1;
-
-    height:55px;
-
-    border:none;
-
-    outline:none;
-
-    padding:0 15px;
-
-    font-size:16px;
-
-    background:white;
+.calc-milestone:last-child .calc-marker::after { display: none; }
+.calc-marker span {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid #9f7757;
+  background: #fffaf4; color: #725031; font-weight: 750; font-size: .9rem;
 }
-
-.currency-input input::placeholder{
-
-    color:#B0A7A1;
-}
-
-.input-error{
-
-    margin-top:6px;
-
-    color:#D32F2F;
-
-    font-size:.82rem;
-}
-
-.form-error-banner{
-
-    margin-top:15px;
-
-    padding:14px;
-
-    border-radius:12px;
-
-    background:#FCE8E6;
-
-    color:#B3261E;
-
-    font-size:.9rem;
-}
-
-/* =====================================================
-   SUMMARY
-===================================================== */
-
-.financial-summary{
-
-    position:sticky;
-
-    top:100px;
-}
-
-.summary-heading p{
-
-    margin:0;
-
-    color:#8D6E63;
-
-    text-transform:uppercase;
-
-    font-size:.78rem;
-
-    letter-spacing:.18em;
-}
-
-.summary-heading h3{
-
-    margin-top:8px;
-
-    color:#3D2E2A;
-
-    font-size:2rem;
-}
-
-.summary-block{
-
-    margin-top:25px;
-
-    padding-bottom:18px;
-
-    border-bottom:1px solid #ECE2DC;
-}
-
-.summary-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:flex-start;
-
-    gap:15px;
-
-    padding:12px 0;
-}
-
-.summary-row span{
-
-    color:#6D625C;
-}
-
-.summary-row strong{
-
-    color:#3D2E2A;
-}
-
-.summary-row small{
-
-    display:block;
-
-    color:#A09088;
-
-    margin-top:3px;
-}
-/* =====================================================
-   GROSS GAIN
-===================================================== */
-
-.summary-total {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-
-    padding: 20px 0;
-}
-
-.summary-total span {
-    color: #6D625C;
-    font-weight: 700;
-}
-
-.summary-total strong {
-    color: #3D2E2A;
-    font-size: 1.65rem;
-}
-
-/* =====================================================
-   EXPENSES
-===================================================== */
-
-.expenses-card {
-    margin-top: 8px;
-
-    padding: 20px;
-
-    border-radius: 16px;
-
-    background: #F8F3EF;
-
-    border: 1px solid #E8DCD4;
-}
-
-.expenses-card h4 {
-    margin: 0 0 10px;
-
-    color: #3D2E2A;
-
-    font-size: 1rem;
-}
-
-.expenses-total {
-    margin-top: 8px;
-
-    padding-top: 15px;
-
-    border-top: 1px solid #E1D3CA;
-}
-
-.expenses-total span,
-.expenses-total strong {
-    font-weight: 700;
-}
-
-/* =====================================================
-   NET PROFIT
-===================================================== */
-
-.net-profit {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-
-    margin-top: 24px;
-
-    padding: 22px;
-
-    border-radius: 18px;
-
-    background: linear-gradient(
-        135deg,
-        #D8B477 0%,
-        #E8C98F 100%
-    );
-
-    color: #3D2E2A;
-
-    box-shadow: 0 14px 30px rgba(141, 110, 99, 0.18);
-}
-
-.net-profit span {
-    font-weight: 700;
-}
-
-.net-profit strong {
-    font-size: 1.8rem;
-    white-space: nowrap;
-}
-
-.net-profit.negative {
-    background: linear-gradient(
-        135deg,
-        #C85A4A 0%,
-        #E58A7B 100%
-    );
-
-    color: white;
-}
-
-/* =====================================================
-   CAVEAT
-===================================================== */
-
-.financial-caveat {
-    margin-top: 18px;
-
-    padding: 14px 16px;
-
-    border-radius: 12px;
-
-    background: #F4ECE7;
-
-    color: #6E625B;
-
-    font-size: 0.82rem;
-
-    line-height: 1.55;
-}
-
-.financial-caveat strong {
-    color: #3D2E2A;
-}
-
-/* =====================================================
-   HOVER EFFECTS
-===================================================== */
-
-.financial-form,
-.financial-summary {
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.financial-form:hover,
-.financial-summary:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 22px 50px rgba(0, 0, 0, 0.1);
-}
-
-/* =====================================================
-   TABLET
-===================================================== */
-
+.calc-time { color: #875b3c; font-size: .78rem; font-weight: 700; display: block; min-height: 2.8em; line-height: 1.35; }
+.calc-milestone h4 { font-size: .98rem; margin: 5px 0; line-height: 1.3; color: #3d2e2a; }
+.projects-section .calc-milestone p { color: #6d5e53; font-size: .78rem; line-height: 1.48; margin: 0 auto; max-width: none; }
+.calc-timeline-notes { border-top: 1px solid #eadcd2; margin-top: 24px; padding-top: 12px; }
+.projects-section .calc-timeline-notes p { font-size: .8rem; color: #6d5e53; line-height: 1.55; max-width: none; margin: 7px 0; }
+.calc-empty { padding: 30px; text-align: center; }
+.projects-section .calc-empty p { margin: 10px auto 0; color: #6d5e53; font-size: .94rem; }
 @media (max-width: 900px) {
-
-    .projects-section {
-        padding: 70px 16px;
-    }
-
-    .financial-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .financial-summary {
-        position: static;
-    }
-
+  .projects-section { padding: 60px 16px; }
+  .calc-layout { grid-template-columns: minmax(0, 1fr); }
+  .calc-timeline-track { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .calc-milestone { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; text-align: left; padding-bottom: 22px; }
+  .calc-milestone:last-child { padding-bottom: 0; }
+  .calc-marker { align-items: flex-start; margin-bottom: 0; }
+  .calc-marker::after { left: 16px; top: 16px; width: 2px; height: calc(100% + 22px); }
+  .calc-time { min-height: auto; }
+  .projects-section .calc-milestone p { margin: 0; }
 }
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 600px) {
-
-    .projects-section {
-        padding: 55px 12px;
-    }
-
-    .financial-header {
-        margin-bottom: 30px;
-    }
-
-    .financial-header h2 {
-        font-size: 2.3rem;
-    }
-
-    .financial-header p {
-        font-size: 0.92rem;
-    }
-
-    .financial-form,
-    .financial-summary {
-        padding: 24px 18px;
-
-        border-radius: 20px;
-    }
-
-    .form-section-heading {
-        gap: 12px;
-    }
-
-    .form-section-heading span {
-        width: 38px;
-        height: 38px;
-
-        flex-shrink: 0;
-    }
-
-    .form-section-heading h3 {
-        font-size: 1rem;
-    }
-
-    .form-section-heading p {
-        font-size: 0.82rem;
-    }
-
-    .form-group select,
-    .currency-input,
-    .currency-input span,
-    .currency-input input {
-        height: 52px;
-    }
-
-    .summary-heading h3 {
-        font-size: 1.65rem;
-    }
-
-    .summary-row {
-        gap: 10px;
-
-        font-size: 0.88rem;
-    }
-
-    .summary-row strong {
-        font-size: 0.88rem;
-
-        text-align: right;
-    }
-
-    .summary-total {
-        gap: 12px;
-    }
-
-    .summary-total strong {
-        font-size: 1.35rem;
-    }
-
-    .net-profit {
-        flex-direction: column;
-        align-items: flex-start;
-
-        padding: 20px;
-    }
-
-    .net-profit strong {
-        font-size: 1.55rem;
-    }
-
-}
-
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
-
-@media (max-width: 380px) {
-
-    .financial-header h2 {
-        font-size: 2rem;
-    }
-
-    .financial-form,
-    .financial-summary {
-        padding: 20px 14px;
-    }
-
-    .currency-input span {
-        width: 52px;
-    }
-
-    .summary-row {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .summary-row strong {
-        text-align: left;
-    }
-
+@media (max-width: 480px) {
+  .projects-section { padding: 45px 10px; }
+  .calc-picker { flex-direction: column; align-items: stretch; padding: 15px; gap: 9px; }
+  .calc-picker select { width: 100%; }
+  .calc-form, .calc-summary, .calc-timeline { padding: 16px; }
+  .calc-estimator { padding: 11px; }
+  .calc-two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .calc-row { font-size: .83rem; gap: 8px; }
+  .calc-result strong { font-size: 1.5rem; }
 }
